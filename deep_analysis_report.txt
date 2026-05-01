@@ -1,0 +1,101 @@
+=================================================================
+WSQ DEEP OPTIMIZER — FULL ANALYSIS REPORT
+=================================================================
+
+Dataset: 876 filled trades with full outcome data
+OOS trades (walk-forward): 876
+
+─────────────────────────────────────────────────────────────────
+BASELINE (all trades, equal exits, 10x lev, no filter)
+─────────────────────────────────────────────────────────────────
+  PnL: $+1,374,487  WR: 71.2%  n: 876
+
+─────────────────────────────────────────────────────────────────
+ML MODEL (LightGBM)
+─────────────────────────────────────────────────────────────────
+  OOS correlation (pred vs actual): 0.136
+  OOS avg predicted prob: 0.723
+  OOS actual win rate:    0.712
+
+  Calibration (predicted vs actual win rate):
+    pred 0.3-0.4: n= 32  actual WR=53.1%
+    pred 0.4-0.5: n= 34  actual WR=64.7%
+    pred 0.5-0.6: n= 38  actual WR=57.9%
+    pred 0.6-0.7: n= 63  actual WR=63.5%
+    pred 0.7-0.8: n=254  actual WR=77.6%
+    pred 0.8-1.0: n=374  actual WR=74.6%
+
+─────────────────────────────────────────────────────────────────
+THRESHOLD SWEEP (OOS trades only)
+─────────────────────────────────────────────────────────────────
+   Thresh      N   Taken%      WR        PnL   Sharpe
+     0.30  795.0    90.8%   72.6%  $+926,781    0.560
+     0.35  781.0    89.2%   72.7%  $+926,729    0.565
+     0.40  763.0    87.1%   73.4%  $+928,692    0.573
+     0.45  748.0    85.4%   73.5%  $+929,637    0.579
+     0.50  729.0    83.2%   73.8%  $+928,704    0.586
+     0.55  714.0    81.5%   74.2%  $+929,671    0.593
+     0.60  691.0    78.9%   74.7%  $+929,521    0.602
+     0.65  660.0    75.3%   75.3%  $+930,124    0.617
+     0.70  628.0    71.7%   75.8%  $+930,662    0.632
+     0.75  422.0    48.2%   74.4%  $+932,903    0.773
+     0.80  374.0    42.7%   74.6%  $+930,274    0.819
+     0.85  317.0    36.2%   75.4%  $+931,031    0.891
+     0.90  248.0    28.3%   75.8%  $+930,852    1.007 ◄ OPTIMAL
+
+─────────────────────────────────────────────────────────────────
+OPTIMAL EXIT LADDER
+─────────────────────────────────────────────────────────────────
+  Using 1 TP levels
+  Weights: [1.0]
+  Backtest PnL: $+876
+  Sharpe: 0.117
+  Win rate: 71.2%
+  Max drawdown: -31.1%
+
+  Interpretation:
+    TP1: close 100% of position
+
+─────────────────────────────────────────────────────────────────
+DYNAMIC ML SIZING — OOS PERFORMANCE
+─────────────────────────────────────────────────────────────────
+  Trades taken: 729 / 876 (83.2%)
+  OOS PnL:      $+1,374,487
+  OOS Win rate: 73.8%
+  OOS Sharpe:   0.587
+
+─────────────────────────────────────────────────────────────────
+WHAT PREDICTS WINNING TRADES
+─────────────────────────────────────────────────────────────────
+  tp1_rr               -0.274  ↓ bearish  ██████████
+  n_targets            +0.218  ↑ bullish  ████████
+  sl_pct               +0.153  ↑ bullish  ██████
+  zone_pct             +0.137  ↑ bullish  █████
+  vol_spike            +0.043  ↑ bullish  █
+  quality              +0.042  ↑ bullish  █
+  is_long              -0.040  ↓ bearish  █
+  btc_dir              +0.033  ↑ bullish  █
+  rsi_1h               -0.019  ↓ bearish  
+
+=================================================================
+KEY FINDINGS & RECOMMENDATIONS
+=================================================================
+
+  1. OPTIMAL FILTER THRESHOLD: 0.90
+     Take only signals where ML score >= 0.90
+     This filters to 28% of signals
+     Expected WR: 75.8%
+
+  2. EXIT LADDER: [1.0]
+     Close 100% at TP1
+
+  3. POSITION SIZING: Use kelly fraction
+     High confidence (prob>0.75): 1.5-2.0x base size
+     Medium confidence (0.5-0.75): 1.0x base size
+     Low confidence (<0.5): skip or 0.5x
+
+  4. ROOT CAUSE OF LOSSES (from full data):
+     MAE avg 97.8% of SL = trades nearly hit SL before reversing
+     Suggests: widen SL by 20% OR enter at entry_low not entry_high
+     TP1 RR is too low on most signals for positive EV
+     Signals with tp1_rr >= 0.5 are the ones to focus on

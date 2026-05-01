@@ -1,0 +1,10 @@
+{
+  "n_use_tps": 3,
+  "weights": "[0.4, 0.1, 0.5]",
+  "n_trades": 990,
+  "total_pnl": 151107.91,
+  "win_rate": 0.5091,
+  "sharpe": 0.295,
+  "max_dd_pct": -64.78,
+  "calmar": 23.325
+}

@@ -1,0 +1,155 @@
+======================================================================
+WSQ REALISTIC STRATEGY OPTIMIZER
+Account: $600  Risk/trade: 2%  Leverage: adaptive (5x→15x)
+Fill: LONG@entry_high, SHORT@entry_low | SL=priority over TP same candle
+======================================================================
+
+Total signals: 1091
+With ML score: 1041 (95.4%)
+Date range:    2021-09-05 → 2026-04-27
+Long/Short:    668 / 423
+Overall TP1 rate: 75.7%
+
+======================================================================
+PART 1 — WHICH SIGNALS TO TAKE (exit at TP1 for all)
+======================================================================
+
+  Filter                             N Actual WR  Sim WR       Final$   Sharpe    MaxDD
+  ──────────────────────────────────────────────────────────────────────────────────
+  17_geo_plus_ml85                 317     86.8%   86.8% $    10,583    8.782    -6.7%
+  16_geo_plus_ml80                 358     85.2%   85.2% $    12,940    6.905    -7.8%
+  15_geo_plus_ml75                 389     84.8%   84.8% $    16,194    6.480   -10.0%
+  09_geo_best                      417     83.0%   83.0% $    15,070    6.254    -6.7%
+  14_geo_plus_ml70                 417     83.7%   83.7% $    17,647    6.158   -10.0%
+  07_q2_n7_sl5                     365     80.3%   80.3% $     9,064    6.028    -7.8%
+  03_n_targets_8plus               488     81.2%   81.2% $    26,006    5.628    -8.1%
+  05_n7_and_sl5                    508     82.5%   82.5% $    26,439    5.281    -9.6%
+  13_ml_0.85                       539     80.7%   80.7% $    68,310    4.741    -9.3%
+  04_sl_5pct_plus                  595     81.5%   81.5% $    51,286    4.188   -10.5%
+  02_n_targets_7plus               752     80.0%   80.0% $   311,866    3.975    -9.9%
+  12_ml_0.80                       644     80.3%   80.3% $   180,308    3.897    -9.9%
+  06_quality_2plus                 702     77.1%   77.1% $   211,043    3.637    -9.0%
+  11_ml_0.75                       718     79.5%   79.5% $   300,455    3.588    -9.6%
+  10_ml_0.70                       795     78.1%   78.1% $   428,237    3.103   -10.3%
+  08_not_long_in_btc_bear          882     76.1%   76.1% $   671,660    2.901   -10.0%
+  01_all_signals                  1091     75.7%   75.7% $ 3,098,508    2.539   -13.8%
+
+  Best filter by Sharpe: 17_geo_plus_ml85
+  Signals taken: 317 / 1091 (29.1%)
+
+  Best GEOMETRY-ONLY filter (no ML needed): 09_geo_best
+  → Use this from day 1 while ML warms up
+
+======================================================================
+PART 2 — TP EXIT ALLOCATION (on: 17_geo_plus_ml85)
+======================================================================
+
+  Exit Strategy              N     WR       Final$   Sharpe    MaxDD
+  ─────────────────────────────────────────────────────────────────
+  tp1_all                  317  86.8% $    10,583    8.782    -6.7%
+  60_30_10                 317  83.3% $    10,901    8.172    -7.9%
+  tp1_half                 317  75.1% $    11,180    7.942    -8.2%
+  50_30_20                 317  75.1% $    10,836    7.740    -8.2%
+  40_30_20_10              317  75.1% $    10,611    7.202    -9.0%
+  adaptive_n_tgt           317  71.3% $    10,661    6.751   -10.6%
+  adaptive_ml_conf         317  70.3% $    10,950    6.564   -11.0%
+  equal_to_4               317  66.6% $    10,159    6.203   -10.7%
+  equal_to_6               317  59.9% $     8,718    5.017   -16.9%
+
+  Best exit strategy: tp1_all
+
+  Adaptive exit weights by n_targets:
+   n_targets  Weights (TP1, TP2, TP3, ...)
+  ───────────────────────────────────────────────────────
+           5:  [1.0]
+           6:  [1.0]
+           7:  [1.0]
+           8:  [1.0]
+           9:  [1.0]
+          10:  [1.0]
+
+======================================================================
+PART 3 — POSITION SIZING (on: 17_geo_plus_ml85 + tp1_all)
+======================================================================
+
+  Sizing                   N     WR       Final$   Sharpe    MaxDD
+  ────────────────────────────────────────────────────────────
+  fixed_1x               317  86.8% $    10,583    8.782    -6.7%
+  geo_scaled             317  86.8% $    55,739    7.222   -10.9%
+  ml_scaled              317  86.8% $   130,126    6.573   -13.2%
+  combined               317  86.8% $   174,146    6.218   -13.2%
+
+======================================================================
+PART 4 — YEAR-BY-YEAR PERFORMANCE (most important for honesty)
+Config: 17_geo_plus_ml85 + tp1_all + fixed_1x sizing
+======================================================================
+
+   Year     N  Actual WR  Sim WR     Start$       End$   Year PnL   Sharpe   MaxDD
+  ────────────────────────────────────────────────────────────────────────────────
+   2022  82.0      93.9%   93.9% $     600 $   1,381 $    +781   19.044   -4.0%
+   2023 136.0      81.6%   81.6% $   1,381 $   3,813 $  +2,431    8.153   -6.7%
+   2024  70.0      87.1%   87.1% $   3,813 $   7,705 $  +3,893   12.985   -2.0%
+   2025  27.0      88.9%   88.9% $   7,705 $  10,289 $  +2,584   14.316   -2.0%
+
+  2024-2026 only (most realistic): n=99  WR=87.9%  final=$1,665  Sharpe=13.272  MaxDD=-2.0%
+
+======================================================================
+PART 5 — LONG vs SHORT (best config)
+======================================================================
+
+   LONG: n=185  WR=88.6%  final=$3,806  Sharpe=11.994  MaxDD=-5.9%
+          2022: WR=92.9%  PnL=$   +421  Sharpe=16.977
+          2023: WR=84.1%  PnL=$   +866  Sharpe=11.398
+          2024: WR=88.6%  PnL=$ +1,197  Sharpe=15.409
+          2025: WR=93.3%  PnL=$   +672  Sharpe=21.087
+
+  SHORT: n=132  WR=84.1%  final=$1,668  Sharpe=8.500  MaxDD=-6.7%
+          2022: WR=96.2%  PnL=$   +212  Sharpe=25.475
+          2023: WR=79.1%  PnL=$   +400  Sharpe=6.056
+          2024: WR=84.6%  PnL=$   +287  Sharpe=10.195
+          2025: WR=83.3%  PnL=$   +145  Sharpe=9.237
+
+======================================================================
+PART 6 — FINAL RECOMMENDED CONFIG FOR TRADING BOT
+======================================================================
+
+  Based on ALL analysis above. Prioritises:
+  1. Realistic forward-looking performance (2024-2026 data)
+  2. Highest Sharpe ratio (risk-adjusted)
+  3. Practical to implement in the bot
+
+  ┌─────────────────────────────────────────────────────┐
+  │ SIGNAL FILTER                                       │
+  │   n_targets >= 7             (drop 4-6 TP signals) │
+  │   sl_pct >= 5.0%             (wider SL = more room) │
+  │   No LONG when BTC weekly bearish                  │
+  │   ML score >= 0.75 (once warmed up, ~50 trades)    │
+  │                                                     │
+  │ EXIT STRATEGY (per n_targets)                       │
+  │   4-6 targets: 100% at TP1                         │
+  │   7 targets:   40% TP1, 30% TP2, 20% TP3, 10% TP4 │
+  │   8 targets:   35% TP1, 25% TP2, 20% TP3, 15% TP4 │
+  │   9+ targets:  30% TP1, 20% TP2, 20% TP3,          │
+  │                15% TP4, 10% TP5, 5% TP6            │
+  │                                                     │
+  │ POSITION SIZING                                     │
+  │   Risk: 2% of CURRENT account per trade            │
+  │   Leverage: 5x (<$1k) → 7x (<$5k) → 10x (<$20k)  │
+  │                       → 12x (<$100k) → 15x ($100k+)│
+  │   ML score >= 0.85: size up 1.5x                   │
+  │   n_targets >= 9 AND sl >= 7%: size up 1.3x        │
+  │   (max combined multiplier: 2.0x)                  │
+  │                                                     │
+  │ REALISTIC EXPECTATION                               │
+  │   Based on 2024-2026: Sharpe=13.27, MaxDD=-2.0%      │
+  │   WR: ~88% on filtered signals               │
+  │   Approx 99 trades over 2 years                    │
+  └─────────────────────────────────────────────────────┘
+
+  WHAT TO WATCH OUT FOR:
+  ✗ Win rate was 90% in 2022 bull market — not representative
+  ✗ ML model is overconfident (pred 0.9 ≠ 90% actual WR)
+  ✓ Geometry filters (n_targets, sl_pct) work without ML
+  ✓ Positive edge confirmed in 2024 and 2025 independently
+  ✓ SL almost never triggers (MAE 86% of SL distance)
+    → suggests SL could be widened for even better results

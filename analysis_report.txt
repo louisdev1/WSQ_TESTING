@@ -1,0 +1,147 @@
+============================================================
+WSQ TRADING BOT — ANALYSIS REPORT
+============================================================
+  Total signals   : 1093
+  No candle data  : 76
+  Filled trades   : 990  (90.6%)
+  SL hit (no TP)  : 0
+  TP1+ hit        : 773  (78.1% of filled)
+  All TPs hit     : 162
+  Avg MAE/SL      : 86.5%
+  Avg MFE/SL      : 126.3%
+
+============================================================
+TP LEVEL HIT RATES
+============================================================
+  TP 1: 773/990  ( 78.1%)  [signals with >=1 targets]
+  TP 2: 619/990  ( 62.5%)  [signals with >=2 targets]
+  TP 3: 501/990  ( 50.6%)  [signals with >=3 targets]
+  TP 4: 421/989  ( 42.6%)  [signals with >=4 targets]
+  TP 5: 321/970  ( 33.1%)  [signals with >=5 targets]
+  TP 6: 247/911  ( 27.1%)  [signals with >=6 targets]
+  TP 7: 174/695  ( 25.0%)  [signals with >=7 targets]
+  TP 8:  90/457  ( 19.7%)  [signals with >=8 targets]
+  TP 9:  34/193  ( 17.6%)  [signals with >=9 targets]
+  TP10:   9/ 92  (  9.8%)  [signals with >=10 targets]
+  TP11:   2/ 18  ( 11.1%)  [signals with >=11 targets]
+
+  SL before TP1 : 0 / 990 (0.0%)
+  Avg TPs hit when TP1+ reached: 4.13
+
+============================================================
+SL DISTANCE ANALYSIS
+============================================================
+  SL  0-3  %:  n=151  TP1+ rate= 62.3%  avg TPs=1.93
+  SL  3-5  %:  n=298  TP1+ rate= 71.8%  avg TPs=2.67
+  SL  5-7  %:  n=252  TP1+ rate= 86.1%  avg TPs=3.62
+  SL  7-10 %:  n=165  TP1+ rate= 82.4%  avg TPs=3.78
+  SL 10-20 %:  n=115  TP1+ rate= 91.3%  avg TPs=4.58
+  SL 20-100%:  n=  9  TP1+ rate= 77.8%  avg TPs=4.89
+
+============================================================
+QUALITY SCORE BREAKDOWN
+============================================================
+  Q=0:  n=127  TP1+ rate= 81.1%  PnL (baseline 10x)=$+2,549,190
+  Q=1:  n=230  TP1+ rate= 73.0%  PnL (baseline 10x)=$-2,647,270
+  Q=2:  n=346  TP1+ rate= 76.0%  PnL (baseline 10x)=$+587,427
+  Q=3:  n=175  TP1+ rate= 80.6%  PnL (baseline 10x)=$-258,453
+  Q=4:  n=111  TP1+ rate= 88.3%  PnL (baseline 10x)=$+131,386
+  Q=5:  n=  1  TP1+ rate=  0.0%  PnL (baseline 10x)=$ -18,243
+
+  Tiers: LOW=0-2  MED=3-4  HIGH=5-6
+
+============================================================
+MARKET REGIME ANALYSIS
+============================================================
+  By BTC weekly direction:
+        bull: n=508  WR=79.5%  PnL=$-2,624,849
+        bear: n=481  WR=76.7%  PnL=$+2,969,186
+     unknown: n=  1  WR=0.0%  PnL=$-300
+
+  By direction:
+     long: n=601  WR=76.9%  PnL=$+4,386,301
+    short: n=389  WR=79.9%  PnL=$-4,042,264
+
+============================================================
+RSI THRESHOLD SWEEP (lev_10x, tp_equal)
+============================================================
+  RSI <  25: n=209  WR=78.5%  PnL=$-159,422,691,240  Sharpe=-0.53
+  RSI <  30: n=632  WR=83.5%  PnL=$+97,550,086,331  Sharpe=0.07
+  RSI <  35: n=1197  WR=82.4%  PnL=$-13,884,872,223,461  Sharpe=-1.44
+  RSI <  40: n=1872  WR=79.8%  PnL=$+9,885,248,743,777  Sharpe=0.03
+  RSI <  45: n=2307  WR=78.1%  PnL=$+57,223,961,651  Sharpe=0.00
+  RSI <  50: n=2660  WR=78.7%  PnL=$-4,195,835,716,202  Sharpe=-0.01
+  RSI <  60: n=3563  WR=77.6%  PnL=$-6,086,916,654,191  Sharpe=-0.01
+  RSI < 100: n=4892  WR=77.2%  PnL=$-9,013,038,475,895  Sharpe=-0.01
+
+============================================================
+BEST FILTER × LEVERAGE × TP COMBO
+============================================================
+  By total PnL:
+    wt_cross             lev_15x         tp_front     PnL=$+1,553,630,556,269,438  WR=80.2%  Sharpe=0.44  MaxDD=-5024162239.6%
+    wt_cross             lev_combo       tp_equal     PnL=$+285,122,879,280,006  WR=80.2%  Sharpe=0.24  MaxDD=-21527092139.1%
+    wt_cross             lev_rsi_boost   tp_pyramid   PnL=$+129,889,142,580,963  WR=80.2%  Sharpe=0.03  MaxDD=-106158779237.8%
+    wt_cross             lev_q_adj       tp_equal     PnL=$+128,292,687,547,520  WR=80.2%  Sharpe=0.24  MaxDD=-14668058952.5%
+    wt_cross             lev_10x         tp_front     PnL=$+120,345,690,462,445  WR=80.2%  Sharpe=0.45  MaxDD=-459446950.5%
+    wt_cross             lev_vol_boost   tp_equal     PnL=$+118,123,618,227,356  WR=80.2%  Sharpe=0.23  MaxDD=-1345113336.1%
+    wt_cross             lev_10x         tp_pyramid   PnL=$+97,647,084,494,505  WR=80.2%  Sharpe=0.03  MaxDD=-204957177831.8%
+    wt_cross             lev_combo       tp_front     PnL=$+93,003,058,090,271  WR=80.2%  Sharpe=0.45  MaxDD=-23884548611.8%
+    wt_cross             lev_q_adj       tp_front     PnL=$+46,363,299,535,504  WR=80.2%  Sharpe=0.45  MaxDD=-11906774993.0%
+    wt_cross             lev_signal      tp_equal     PnL=$+45,586,773,289,224  WR=80.2%  Sharpe=0.23  MaxDD=-1345113336.1%
+
+  By Sharpe ratio:
+    full_combo           lev_q_adj       tp_tp1all    Sharpe=9.26  PnL=$  +7,326
+    full_combo           lev_rsi_boost   tp_tp1all    Sharpe=9.26  PnL=$  +7,326
+    full_combo           lev_vol_boost   tp_tp1all    Sharpe=9.26  PnL=$  +7,326
+    full_combo           lev_signal      tp_tp1all    Sharpe=9.26  PnL=$  +7,326
+    full_combo           lev_combo       tp_tp1all    Sharpe=9.26  PnL=$  +7,326
+    full_combo           lev_10x         tp_tp1all    Sharpe=9.26  PnL=$  +7,326
+    full_combo           lev_15x         tp_tp1all    Sharpe=9.26  PnL=$  +7,326
+    full_combo           lev_5x          tp_tp1all    Sharpe=9.26  PnL=$  +7,326
+    q_med_rsi40          lev_combo       tp_tp1all    Sharpe=8.87  PnL=$  +8,116
+    q_med_rsi40          lev_vol_boost   tp_tp1all    Sharpe=8.87  PnL=$  +8,116
+
+============================================================
+ML FEATURE IMPORTANCE
+============================================================
+  Random Forest AUC: 0.644 ± 0.042
+  (AUC > 0.6 = meaningful predictive signal)
+
+  sl_pct                 0.3268  ███████████████████
+  n_targets              0.1971  ███████████
+  rsi_at_signal          0.1952  ███████████
+  vol_spike              0.1568  █████████
+  quality_score          0.0672  ████
+  btc_enc                0.0354  ██
+  dir_enc                0.0216  █
+  lev_used               0.0000  
+
+============================================================
+RECOMMENDATIONS
+============================================================
+
+  Best by PnL:
+    Filter:      wt_cross
+    Leverage:    lev_15x
+    TP strategy: tp_front
+    Total PnL:   $1,553,630,556,269,438
+    Win rate:    80.2%
+    Sharpe:      0.44
+
+  Best by Sharpe (risk-adjusted):
+    Filter:      full_combo
+    Leverage:    lev_q_adj
+    TP strategy: tp_tp1all
+    Sharpe:      9.26
+    Total PnL:   $7,326
+    Max DD:      -8.7%
+
+  TP level recommendation:
+    Keep up to TP4 (TP5 hit rate drops to 33%)
+
+  Suggested .env changes:
+    FILTER_ENABLED=true
+    FILTER_MIN_NUM_TARGETS=6
+    FILTER_BTC_WEEKLY_ENABLED=true
+    FILTER_RSI_SIGNAL_MAX=40.0
+    QUALITY_SIZING_ENABLED=true

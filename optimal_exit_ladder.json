@@ -1,0 +1,7 @@
+{
+  "strategy": "tp1_100pct",
+  "sharpe": 2.539,
+  "total_pnl": 3015414.41,
+  "leverage": 3,
+  "ml_threshold": 0.95
+}
